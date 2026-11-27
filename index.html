@@ -207,6 +207,8 @@ const EXTERNAL=[
  {name:"Dawaa",sub:"Pharmacy",cat:"Healthcare",color:"#0B7A6E",em:"DW",url:"https://omnyaatef22.github.io/Dawaa-Pharmacy-Assistant/",tag:"WhatsApp medicine requests and prescriptions, pharmacist approvals on Telegram."},
  {name:"Fenjan Café",sub:"Order by DM",cat:"Food & delivery",color:"#0E7C7B",em:"FJ",url:"https://omnyaatef22.github.io/OMNA-Fenjan-Cafe/",tag:"Coffee orders by Messenger and Instagram DM in Arabic, English or Franco; kitchen updates the customer from Telegram."},
  {name:"Mozakra",sub:"AI Study Coach",cat:"Education",color:"#4B3FD1",em:"MZ",url:"https://omnyaatef22.github.io/OMNA-Mozakra/",tag:"Drop a lecture PDF; AI writes a checked quiz bank and every student gets a daily 5-minute review that adapts to what they forget. Live demo."},
+ {name:"Khabar",sub:"News Podcast",cat:"Media",color:"#E5483C",em:"KH",url:"https://omnyaatef22.github.io/OMNA-Khabar/",tag:"A 2-minute Arabic news podcast made every morning: RSS feeds merged, Gemini writes and reads it, posted to Telegram."},
+ {name:"Matloob",sub:"Internship Hunter",cat:"Education",color:"#0F3D3E",em:"MT",url:"https://omnyaatef22.github.io/OMNA-Matloob/",tag:"Searches job feeds, scores each post against the student's CV, drafts cover letters the student approves."},
 ];
 
 let DATA=null; const dataReady=(MODE==="hub"?Promise.resolve(null):fetch(MODE+".json")).then(r=>r.ok?r.json():null).then(j=>DATA=j).catch(()=>null);
