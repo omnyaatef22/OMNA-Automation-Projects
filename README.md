@@ -6,7 +6,6 @@ The hub for OMNA's n8n automation projects. Each project has its own repo and pa
 - [OMNA People Portal](https://omnyaatef22.github.io/Full-HR-Automated-system/)
 - [Mozakra · AI Study Coach](https://omnyaatef22.github.io/OMNA-Mozakra/)
 - [Fenjan Café · Order by DM](https://omnyaatef22.github.io/OMNA-Fenjan-Cafe/)
-- [Nile Smile Dental · Lite Bot](https://omnyaatef22.github.io/OMNA-Nile-Smile-Lite-Bot/)
 - [Bayt Leads · Real Estate](https://omnyaatef22.github.io/OMNA-Bayt-Leads/)
 - [Dawaa Pharmacy](https://omnyaatef22.github.io/Dawaa-Pharmacy-Assistant/)
 - [Khabar · News Podcast](https://omnyaatef22.github.io/OMNA-Khabar/)
@@ -17,5 +16,6 @@ The hub for OMNA's n8n automation projects. Each project has its own repo and pa
 - [Hader · School Attendance](https://omnyaatef22.github.io/OMNA-Hader-Attendance/)
 - [HR Radar · Recruiting](https://omnyaatef22.github.io/OMNA-HR-Radar/)
 - [Fatora Flow · Invoices](https://omnyaatef22.github.io/OMNA-Fatora-Flow/)
+- [Nile Smile Dental · Lite Bot](https://omnyaatef22.github.io/OMNA-Nile-Smile-Lite-Bot/)
 
 Built with n8n by Omneya.
