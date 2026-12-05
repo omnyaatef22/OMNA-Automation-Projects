@@ -135,7 +135,149 @@ footer.site{padding-block:32px;border-top:1px solid var(--line);background:var(-
 footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.9rem;opacity:0;transition:.25s;pointer-events:none;z-index:20}
 .toast.show{opacity:1}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* ===== hub: "OMNA Orbit" ===== */
+:root.hub{
+  --h-bg:#FFF5EA; --h-bg2:#FFE9DA; --h-ink:#1A1238; --h-muted:#6A5E88; --h-line:rgba(26,18,56,.12); --h-card:#FFFFFF; --h-card2:#FFF9F3;
+  --sun:#FF6B2C; --rose:#F0357F; --lilac:#7A55F5; --mint:#10B79A; --gold:#F5B21B; --glow:.22; --tmix:0%;
+}
+@media (prefers-color-scheme: dark){:root.hub:not([data-theme="light"]){
+  --h-bg:#0D0A1E; --h-bg2:#171036; --h-ink:#F7F2FF; --h-muted:#ADA3CF; --h-line:rgba(255,255,255,.11); --h-card:rgba(255,255,255,.045); --h-card2:rgba(255,255,255,.07);
+  --sun:#FF7A3D; --rose:#FF4F9A; --lilac:#9B7BFF; --mint:#2FE3C1; --gold:#FFC94A; --glow:.42; --tmix:45%}}
+:root.hub[data-theme="dark"]{
+  --h-bg:#0D0A1E; --h-bg2:#171036; --h-ink:#F7F2FF; --h-muted:#ADA3CF; --h-line:rgba(255,255,255,.11); --h-card:rgba(255,255,255,.045); --h-card2:rgba(255,255,255,.07);
+  --sun:#FF7A3D; --rose:#FF4F9A; --lilac:#9B7BFF; --mint:#2FE3C1; --gold:#FFC94A; --glow:.42; --tmix:45%}
+:root.hub body{background:var(--h-bg);color:var(--h-ink)}
+:root.hub body::before{background:var(--h-bg)}
+:root.hub .top{background:color-mix(in srgb,var(--h-bg) 72%,transparent);border-bottom-color:var(--h-line)}
+:root.hub .brand,:root.hub .brand svg circle:first-child{color:var(--h-ink);stroke:var(--h-ink)}
+:root.hub .brand span{color:var(--h-muted)}
+:root.hub .iconbtn{background:var(--h-card);border-color:var(--h-line);color:var(--h-ink)}
+.grad{background:linear-gradient(100deg,var(--sun) 5%,var(--rose) 45%,var(--lilac) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.ohero{position:relative;overflow:hidden;isolation:isolate}
+.ohero .aur{position:absolute;inset:-20% -10% auto;height:140%;z-index:-1;filter:blur(70px);opacity:calc(var(--glow) + .25);pointer-events:none}
+.ohero .aur i{position:absolute;border-radius:50%;animation:drift 18s ease-in-out infinite alternate}
+.ohero .aur i:nth-child(1){width:46vw;height:46vw;left:-8vw;top:-6vw;background:var(--rose);opacity:.55}
+.ohero .aur i:nth-child(2){width:38vw;height:38vw;right:4vw;top:6vw;background:var(--lilac);opacity:.6;animation-duration:22s}
+.ohero .aur i:nth-child(3){width:30vw;height:30vw;left:34vw;top:22vw;background:var(--sun);opacity:.45;animation-duration:26s}
+.ohero .aur i:nth-child(4){width:22vw;height:22vw;right:30vw;top:-4vw;background:var(--mint);opacity:.35;animation-duration:20s}
+@keyframes drift{to{transform:translate(4vw,3vw) scale(1.12)}}
+.ohero .stars{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(var(--h-line) 1.2px,transparent 1.6px);background-size:26px 26px;mask-image:linear-gradient(to bottom,#000 40%,transparent)}
+.ohero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:24px;padding-block:56px 40px;min-height:min(86vh,760px)}
+.ohero .chip{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;background:var(--h-card);border:1px solid var(--h-line);font:500 .78rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--h-muted);backdrop-filter:blur(8px)}
+.ohero .chip b{display:inline-grid;place-items:center;min-width:28px;height:22px;padding:0 7px;border-radius:999px;background:var(--h-ink);color:var(--h-bg);font-weight:600;letter-spacing:0}
+.ohero h1{font-size:clamp(2.7rem,6.6vw,5.6rem);font-weight:800;letter-spacing:-.045em;line-height:.98;margin-top:22px;max-width:13ch}
+.ohero h1 .swash{position:relative;white-space:nowrap}
+.ohero h1 .swash svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.32em;overflow:visible}
+.ohero .lede{margin-top:22px;font-size:clamp(1.02rem,1.5vw,1.2rem);color:var(--h-muted);max-width:50ch}
+.ohero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.obtn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--h-line);color:var(--h-ink);background:var(--h-card);backdrop-filter:blur(8px);transition:transform .2s,box-shadow .2s}
+.obtn.main{border:0;color:#fff;background:linear-gradient(100deg,var(--sun),var(--rose) 55%,var(--lilac));box-shadow:0 14px 34px -14px var(--rose)}
+.obtn:hover{transform:translateY(-2px)} .obtn.main:hover{box-shadow:0 18px 40px -12px var(--rose)}
+.ohero .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px}
+.ohero .facts div{display:flex;flex-direction:column;gap:2px}
+.ohero .facts b{font:800 2rem/1 var(--f-display);letter-spacing:-.03em}
+.ohero .facts span{font-size:.82rem;color:var(--h-muted)}
+
+.oorbit{width:100%;max-width:560px;justify-self:end;aspect-ratio:1;position:relative}
+.oorbit svg{width:100%;height:100%;overflow:visible}
+.oorbit .ring{fill:none;stroke:var(--h-line);stroke-width:1.5}
+.oorbit .ring.d{stroke-dasharray:3 9}
+.oorbit .rot{transform-box:view-box;transform-origin:280px 280px;animation:spin linear infinite}
+.oorbit .r1{animation-duration:60s} .oorbit .r2{animation-duration:90s;animation-direction:reverse} .oorbit .r3{animation-duration:130s} .oorbit .rs{animation-duration:14s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.oorbit .sat{transition:r .25s,opacity .25s;opacity:.9}
+.oorbit .sat.on{r:15;opacity:1}
+.oorbit .halo{opacity:0;transition:opacity .25s} .oorbit .halo.on{opacity:.35}
+.oorbit .core{fill:none;stroke:var(--h-ink);stroke-width:26}
+.oorbit .sun{fill:var(--sun);filter:drop-shadow(0 0 18px var(--sun))}
+.oorbit .label{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);font:500 .74rem/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--h-muted);white-space:nowrap;transition:color .2s}
+.oorbit .label b{color:var(--h-ink);font-weight:600}
+
+.marq{overflow:hidden;transform:rotate(-1.6deg);margin:6px -2vw 0;background:linear-gradient(90deg,var(--sun),var(--rose),var(--lilac),var(--mint));color:#fff;padding:14px 0;box-shadow:0 20px 40px -30px var(--rose)}
+.marq div{display:flex;gap:36px;width:max-content;animation:slide 38s linear infinite;font:800 clamp(1.1rem,2.2vw,1.6rem)/1 var(--f-display);letter-spacing:-.01em;text-transform:uppercase}
+.marq span{display:inline-flex;align-items:center;gap:36px} .marq span::after{content:"✦";font-size:.8em;opacity:.8}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+.osec{padding-block:84px 70px}
+.osec .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
+.osec h2{font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.04em;max-width:16ch}
+.osec .head p{color:var(--h-muted);max-width:44ch}
+.ofilters{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 26px}
+.ofilters button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--h-line);background:var(--h-card);color:var(--h-ink);border-radius:999px;padding:8px 14px;font-size:.88rem;font-weight:500;cursor:pointer;transition:background .2s,transform .2s}
+.ofilters button:hover{transform:translateY(-1px)}
+.ofilters button i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--h-muted))}
+.ofilters button[aria-pressed=true]{background:var(--h-ink);color:var(--h-bg);border-color:var(--h-ink)}
+
+.obento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.ocard{--tl:color-mix(in oklab,var(--tc),white var(--tmix));grid-column:span 2;position:relative;isolation:isolate;display:flex;flex-direction:column;gap:12px;min-height:300px;padding:26px;border-radius:26px;border:1px solid var(--h-line);background:var(--h-card);color:var(--h-ink);text-decoration:none;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s;opacity:0;transform:translateY(24px);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i) * 55ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.ocard::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(520px 260px at 105% -10%,color-mix(in srgb,var(--tc) calc(var(--glow)*100%),transparent),transparent 70%),radial-gradient(300px 200px at -10% 120%,color-mix(in srgb,var(--sun) 10%,transparent),transparent 70%);transition:opacity .3s}
+.ocard::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 18%,transparent),transparent 60%);opacity:0;transition:opacity .3s}
+.ocard:hover{transform:translateY(-6px) rotate(-.4deg);border-color:var(--tl);box-shadow:0 30px 60px -34px var(--tc)}
+.ocard:hover::after{opacity:1}
+.ocard .num{position:absolute;right:20px;top:10px;font:800 5.2rem/1 var(--f-display);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--tl) 55%,transparent);pointer-events:none;transition:-webkit-text-stroke-color .3s,transform .4s}
+.ocard:hover .num{-webkit-text-stroke-color:var(--tl);transform:translateY(-3px)}
+.ocard .mark{position:relative;width:56px;height:56px;flex:none}
+.ocard .mark .rg{position:absolute;inset:4px 6px 6px 4px;border-radius:50%;border:5px solid var(--tl);display:grid;place-items:center;font:800 .82rem/1 var(--f-display);color:var(--h-ink);letter-spacing:-.02em}
+.ocard .mark .sn{position:absolute;right:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px var(--sun);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ocard:hover .mark .sn{transform:rotate(0) translate(-34px,34px)}
+.ocard .cat{display:inline-flex;align-items:center;gap:8px;font:500 .72rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--tl)}
+.ocard .cat i{width:7px;height:7px;border-radius:50%;background:var(--tl)}
+.ocard h3{font-size:1.55rem;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.ocard h3 small{display:block;margin-top:4px;font:600 1rem/1.2 var(--f-body);letter-spacing:0;color:var(--h-muted)}
+.ocard p{font-size:.94rem;color:var(--h-muted)}
+.ocard .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px dashed var(--h-line);font-size:.86rem;font-weight:600}
+.ocard .go em{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--h-card2);border:1px solid var(--h-line);transition:background .3s,color .3s,transform .3s}
+.ocard:hover .go em{background:var(--tl);color:var(--h-bg);transform:rotate(-45deg)}
+.ocard .tagx{font:500 .72rem/1 var(--f-mono);color:var(--h-muted)}
+.ocard.feat{grid-column:span 4;min-height:360px;padding:34px}
+.ocard.feat h3{font-size:clamp(2rem,3.6vw,2.9rem)}
+.ocard.feat p{font-size:1.04rem;max-width:46ch}
+.ocard.feat .num{font-size:9rem}
+.ocard.finale{grid-column:1 / -1;min-height:320px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:30px}
+.ocard.finale .go{margin:0;border:0;padding:0;flex-direction:column;gap:10px}
+.ocard.finale .go em{width:64px;height:64px;font-size:1.4rem}
+.ocard.finale .mark{width:96px;height:96px} .ocard.finale .mark .rg{border-width:9px;font-size:1.2rem} .ocard.finale .mark .sn{width:26px;height:26px}
+.ocard.finale .num{right:130px;top:auto;bottom:-40px;font-size:13rem;opacity:.7}
+.ocard.finale h3{font-size:clamp(2rem,3.6vw,2.9rem)} .ocard.finale p{font-size:1.04rem;max-width:56ch}
+.ribbon{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:linear-gradient(100deg,var(--sun),var(--rose));color:#fff;font:600 .72rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
+.ribbon.mint{background:linear-gradient(100deg,var(--mint),var(--lilac))}
+.obento.flat .ocard{grid-column:span 2!important;display:flex;min-height:300px;padding:26px}
+.obento.flat .ocard .num{font-size:5.2rem;left:auto;right:20px;top:10px;bottom:auto;opacity:1}
+.obento.flat .ocard h3{font-size:1.55rem} .obento.flat .ribbon{display:none}
+.obento.flat .ocard .mark{width:56px;height:56px} .obento.flat .ocard .mark .rg{border-width:5px;font-size:.82rem} .obento.flat .ocard .mark .sn{width:16px;height:16px}
+.obento.flat .ocard .go{margin-top:auto;border-top:1px dashed var(--h-line);padding-top:14px;flex-direction:row}
+.obento.flat .ocard .go em{width:34px;height:34px;font-size:1rem}
+
+.oend{padding-block:20px 90px}
+.oend .box{position:relative;overflow:hidden;border-radius:32px;padding:clamp(28px,5vw,60px);background:var(--h-ink);color:var(--h-bg);display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+.oend .box::before{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-180px;border-radius:50%;border:44px solid color-mix(in srgb,var(--h-bg) 16%,transparent)}
+.oend .box::after{content:"";position:absolute;width:54px;height:54px;right:34px;top:26px;border-radius:50%;background:var(--sun);box-shadow:0 0 40px var(--sun)}
+.oend h2{font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.04em;max-width:18ch;position:relative}
+.oend p{margin-top:12px;opacity:.75;max-width:48ch;position:relative}
+.oend .chips{position:relative;z-index:1;max-width:360px;margin-top:40px;justify-content:flex-end}
+.oend .chips span{padding:8px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--h-bg) 25%,transparent);font:500 .8rem/1 var(--f-mono)}
+:root.hub footer.site{background:transparent;border-top-color:var(--h-line)}
+:root.hub footer.site .pill{background:var(--h-card);color:var(--h-muted);border:1px solid var(--h-line)}
+:root.hub footer.site .note{color:var(--h-muted)}
+
+@media (max-width:980px){
+  .ohero .wrap{grid-template-columns:1fr;min-height:0;padding-top:40px}
+  .oorbit{justify-self:center;max-width:420px;order:-1;margin-bottom:-20px} .oorbit .label{display:none}
+  .obento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ocard,.ocard.feat{grid-column:span 1} .ocard.feat:first-child{grid-column:1 / -1}
+  .ocard.finale{grid-template-columns:1fr;gap:16px} .ocard.finale .go{flex-direction:row;justify-content:flex-start}
+  .obento.flat .ocard{grid-column:span 1!important}
+  .oend .box{grid-template-columns:1fr} .oend .chips{justify-content:flex-start}
+}
+@media (max-width:620px){
+  .obento{grid-template-columns:1fr} .ocard,.ocard.feat,.obento.flat .ocard{grid-column:1 / -1!important}
+  .ocard.feat .num{font-size:6rem} .ocard.finale .num{font-size:8rem;right:20px}
+  .oorbit{max-width:320px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.ocard{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -203,32 +345,85 @@ const P=[
   steps:[["Plan in a sheet","Topics, briefs and brand rules live in the content queue."],["AI drafts","Every 30 minutes due topics are drafted and checked against the rules."],["Approve on Telegram","Buttons or commands to approve or send back for a redraft."],["Publish on time","Every 10 minutes approved posts go out to the Facebook Page or LinkedIn."],["20:00 stats","Facebook stats are saved and a daily summary is posted."]]},
 ];
 const EXTERNAL=[
- {name:"OMNA",sub:"People Portal",cat:"HR",color:"#2350D8",em:"OM",url:"https://omnyaatef22.github.io/Full-HR-Automated-system/",tag:"Ask HR, get coached, apply, and watch the recruiter agent screen applications."},
- {name:"Dawaa",sub:"Pharmacy",cat:"Healthcare",color:"#0B7A6E",em:"DW",url:"https://omnyaatef22.github.io/Dawaa-Pharmacy-Assistant/",tag:"WhatsApp medicine requests and prescriptions, pharmacist approvals on Telegram."},
- {name:"Fenjan Café",sub:"Order by DM",cat:"Food & delivery",color:"#0E7C7B",em:"FJ",url:"https://omnyaatef22.github.io/OMNA-Fenjan-Cafe/",tag:"Coffee orders by Messenger and Instagram DM in Arabic, English or Franco; kitchen updates the customer from Telegram."},
- {name:"Mozakra",sub:"AI Study Coach",cat:"Education",color:"#4B3FD1",em:"MZ",url:"https://omnyaatef22.github.io/OMNA-Mozakra/",tag:"Drop a lecture PDF; AI writes a checked quiz bank and every student gets a daily 5-minute review that adapts to what they forget. Live demo."},
- {name:"Khabar",sub:"News Podcast",cat:"Media",color:"#E5483C",em:"KH",url:"https://omnyaatef22.github.io/OMNA-Khabar/",tag:"A 2-minute Arabic news podcast made every morning: RSS feeds merged, Gemini writes and reads it, posted to Telegram."},
- {name:"Matloob",sub:"Internship Hunter",cat:"Education",color:"#0F3D3E",em:"MT",url:"https://omnyaatef22.github.io/OMNA-Matloob/",tag:"Searches job feeds, scores each post against the student's CV, drafts cover letters the student approves."},
+ {key:"omna-people",name:"OMNA",sub:"People Portal",cat:"HR",color:"#2350D8",em:"OM",url:"https://omnyaatef22.github.io/Full-HR-Automated-system/",tag:"Ask HR, get coached, apply, and watch the recruiter agent screen applications."},
+ {key:"dawaa",name:"Dawaa",sub:"Pharmacy",cat:"Healthcare",color:"#0B7A6E",em:"DW",url:"https://omnyaatef22.github.io/Dawaa-Pharmacy-Assistant/",tag:"WhatsApp medicine requests and prescriptions, pharmacist approvals on Telegram."},
+ {key:"fenjan",name:"Fenjan Café",sub:"Order by DM",cat:"Food & delivery",color:"#0E7C7B",em:"FJ",url:"https://omnyaatef22.github.io/OMNA-Fenjan-Cafe/",tag:"Coffee orders by Messenger and Instagram DM in Arabic, English or Franco; kitchen updates the customer from Telegram."},
+ {key:"mozakra",name:"Mozakra",sub:"AI Study Coach",cat:"Education",color:"#4B3FD1",em:"MZ",url:"https://omnyaatef22.github.io/OMNA-Mozakra/",tag:"Drop a lecture PDF; AI writes a checked quiz bank and every student gets a daily 5-minute review that adapts to what they forget. Live demo."},
+ {key:"khabar",name:"Khabar",sub:"News Podcast",cat:"Media",color:"#E5483C",em:"KH",url:"https://omnyaatef22.github.io/OMNA-Khabar/",tag:"A 2-minute Arabic news podcast made every morning: RSS feeds merged, Gemini writes and reads it, posted to Telegram."},
+ {key:"matloob",name:"Matloob",sub:"Internship Hunter",cat:"Education",color:"#0F3D3E",em:"MT",url:"https://omnyaatef22.github.io/OMNA-Matloob/",tag:"Searches job feeds, scores each post against the student's CV, drafts cover letters the student approves."},
 ];
 
 let DATA=null; const dataReady=(MODE==="hub"?Promise.resolve(null):fetch(MODE+".json")).then(r=>r.ok?r.json():null).then(j=>DATA=j).catch(()=>null);
 
-/* ===== hub ===== */
+/* ===== hub: "OMNA Orbit" ===== */
+/* Display order of the hub: starts with OMNA People, ends with Nile Smile Dental. */
+const HUB_ORDER=["omna-people","hr-radar","seat","hader","mozakra","matloob","khabar","post-pilot","fatora-flow","bayt-leads","talabat-mini","fenjan","dawaa","nile-smile-lite","nile-smile-hub"];
 let filter="All";
-function hub(){
-  $("#crumb").innerHTML="";
-  const cats=["All",...new Set(P.map(p=>p.cat).concat(EXTERNAL.map(e=>e.cat)))];
-  const items=P.map(p=>({...p,href:repoUrl(p.slug)})).concat(EXTERNAL.map(e=>({...e,href:e.url,ext:true})));
-  const shown=items.filter(i=>filter==="All"||i.cat===filter);
-  $("#app").innerHTML=`<section class="hubhero"><svg class="orbit" viewBox="0 0 420 420" aria-hidden="true"><circle cx="210" cy="210" r="150" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="210" cy="210" r="95" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 8"/><circle cx="210" cy="210" r="60" fill="none" stroke="var(--ink)" stroke-width="16"/><g id="orb"><circle cx="360" cy="210" r="16" fill="var(--sun)"/></g></svg>
-  <div class="wrap"><div class="eyebrow">OMNA · Automation Studio</div><h1 style="margin-top:14px">Automations that run the <em>busy part</em> of a business.</h1>
-  <p class="lede">${items.length} working projects built with n8n: clinics, pharmacies, restaurants, cafés, schools, real estate, events, finance and marketing. Open any project to see what it does, watch a run, and try it live.</p></div></section>
-  <div class="wrap"><div class="filters" role="group" aria-label="Filter by industry">${cats.map(c=>`<button type="button" aria-pressed="${c===filter}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>
-  <div class="grid">${shown.map(i=>`<a class="tile" href="${esc(i.href)}"  style="--tc:${i.color}"><div class="em">${esc(i.em)}</div><span class="cat">${esc(i.cat)}</span><b>${esc(i.name)}<br><span style="font-weight:600;color:var(--muted);font-size:1rem">${esc(i.sub)}</span></b><p>${esc(i.tag)}</p><div class="foot"><span>by OMNA</span><span>Open project →</span></div></a>`).join("")}</div></div>`;
-  document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{filter=b.dataset.c;hub()});
-  spin();
+function hubItems(){
+  const all=P.map(p=>({...p,key:p.slug,href:repoUrl(p.slug)})).concat(EXTERNAL.map(e=>({...e,href:e.url,ext:true})));
+  const rank=k=>{const i=HUB_ORDER.indexOf(k);return i<0?999:i};
+  return all.sort((a,b)=>rank(a.key)-rank(b.key));
 }
-let spinRaf; function spin(){ cancelAnimationFrame(spinRaf); const g=$("#orb"); if(!g||matchMedia("(prefers-reduced-motion: reduce)").matches) return; const t0=performance.now(); const f=t=>{ if(!document.body.contains(g)) return; g.setAttribute("transform",`rotate(${((t-t0)/80)%360} 210 210)`); spinRaf=requestAnimationFrame(f)}; spinRaf=requestAnimationFrame(f); }
+function orbitSvg(items){
+  const C=280, rings=[[150,"r1"],[205,"r2"],[258,"r3"]];
+  const per=Math.ceil(items.length/rings.length);
+  const sats=rings.map(([r,cls],ri)=>{const grp=items.slice(ri*per,ri*per+per);
+    return `<g class="rot ${cls}">${grp.map((it,j)=>{const a=(j/grp.length)*Math.PI*2+ri*.7;const x=(C+r*Math.cos(a)).toFixed(1),y=(C+r*Math.sin(a)).toFixed(1);
+      return `<circle class="halo" data-k="${esc(it.key)}" cx="${x}" cy="${y}" r="26" fill="${it.color}"/><circle class="sat" data-k="${esc(it.key)}" cx="${x}" cy="${y}" r="9" fill="${it.color}"/>`}).join("")}</g>`}).join("");
+  return `<svg viewBox="0 0 560 560" role="img" aria-label="The OMNA logo: a ring with an orbiting sun, surrounded by one planet per project">
+    ${rings.map(([r],i)=>`<circle class="ring${i===1?" d":""}" cx="${C}" cy="${C}" r="${r}"/>`).join("")}
+    <circle class="ring d" cx="${C}" cy="${C}" r="104"/>
+    ${sats}
+    <circle class="core" cx="${C}" cy="${C}" r="70"/>
+    <g class="rot rs"><circle class="sun" cx="${C+74}" cy="${C-74}" r="24"/></g>
+  </svg>`;
+}
+function hub(){
+  document.documentElement.classList.add("hub");
+  $("#crumb").innerHTML="";
+  const items=hubItems();
+  const cats=["All",...new Set(items.map(i=>i.cat))];
+  const catColor=c=>items.find(i=>i.cat===c)?.color;
+  const shown=items.filter(i=>filter==="All"||i.cat===filter);
+  const full=filter==="All";
+  const card=(i,n)=>{const idx=items.indexOf(i)+1, first=full&&n===0, last=full&&n===shown.length-1;
+    return `<a class="ocard${first?" feat":""}${last?" finale":""}" href="${esc(i.href)}" data-k="${esc(i.key)}" style="--tc:${i.color};--i:${n}">
+      <span class="num" aria-hidden="true">${String(idx).padStart(2,"0")}</span>
+      <div class="mark" aria-hidden="true"><span class="rg">${esc(i.em)}</span><span class="sn"></span></div>
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+        ${first?`<span class="ribbon">✦ Start here</span>`:""}${last?`<span class="ribbon mint">✦ The flagship</span>`:""}
+        <span class="cat"><i></i>${esc(i.cat)}</span>
+        <h3>${esc(i.name)}<small>${esc(i.sub)}</small></h3>
+        <p>${esc(i.tag)}</p>
+      </div>
+      <div class="go"><span>Open project</span><em aria-hidden="true">→</em></div></a>`};
+  $("#app").innerHTML=`<section class="ohero"><div class="aur" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="stars" aria-hidden="true"></div>
+    <div class="wrap"><div>
+      <span class="chip"><b>${items.length}</b>OMNA · Automation Studio</span>
+      <h1>Automations that run the <span class="swash"><span class="grad">busy part</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 2, 120 2, 197 11" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round"/></svg></span> of a business.</h1>
+      <p class="lede">Working n8n projects for clinics, pharmacies, restaurants, cafés, schools, real estate, events, finance, media and marketing. Open any one to see what it does, watch a run and try it live.</p>
+      <div class="cta"><a class="obtn main" href="#projects">Explore the orbit ↓</a><a class="obtn" href="${esc(items[0].href)}">Start with ${esc(items[0].name)} ${esc(items[0].sub)} →</a></div>
+      <div class="facts"><div><b class="tnum">${items.length}</b><span>projects</span></div><div><b class="tnum">${cats.length-1}</b><span>industries</span></div><div><b>AR · EN</b><span>bilingual bots</span></div></div>
+    </div>
+    <div class="oorbit">${orbitSvg(items)}<div class="label" id="olabel">Hover a project to find its planet</div></div></div></section>
+  <div class="marq" aria-hidden="true"><div>${Array(2).fill(`<span>n8n</span><span>Groq</span><span>Gemini</span><span>WhatsApp</span><span>Telegram</span><span>Messenger</span><span>Instagram</span><span>Google Workspace</span><span>Facebook</span><span>LinkedIn</span>`).join("")}</div></div>
+  <section class="osec" id="projects"><div class="wrap">
+    <div class="head"><h2>${numWord(items.length)} projects, <span class="grad">one orbit.</span></h2><p>From the OMNA People portal to the Nile Smile Dental flagship. Every project has its own page with a live demo and its real n8n workflows.</p></div>
+    <div class="ofilters" role="group" aria-label="Filter by industry">${cats.map(c=>`<button type="button" aria-pressed="${c===filter}" data-c="${esc(c)}" style="--c:${c==="All"?"var(--sun)":catColor(c)}"><i></i>${esc(c)}</button>`).join("")}</div>
+    <div class="obento${full?"":" flat"}">${shown.map(card).join("")}</div>
+  </div></section>
+  <section class="oend"><div class="wrap"><div class="box"><div><h2>Built with n8n, end to end.</h2><p>Every project here runs on Omneya's n8n server. Live links work while the OMNA server is online; the in-page demos work any time.</p></div>
+    <div class="chips"><span>Webhooks</span><span>AI agents</span><span>RAG</span><span>Schedules</span><span>Telegram desks</span><span>Google Sheets</span></div></div></div></section>`;
+  document.querySelectorAll(".ofilters button").forEach(b=>b.onclick=()=>{filter=b.dataset.c;hub();document.getElementById("projects").scrollIntoView({block:"start"})});
+  const lab=$("#olabel");
+  document.querySelectorAll(".ocard").forEach(c=>{
+    const on=v=>{document.querySelectorAll(`.oorbit [data-k="${CSS.escape(c.dataset.k)}"]`).forEach(s=>s.classList.toggle("on",v));
+      const it=items.find(x=>x.key===c.dataset.k); lab.innerHTML=v?`<b>${esc(it.name)}</b> · ${esc(it.sub)}`:"Hover a project to find its planet"; lab.style.color=v?"var(--h-ink)":""};
+    c.addEventListener("mouseenter",()=>on(true)); c.addEventListener("mouseleave",()=>on(false));
+    c.addEventListener("focus",()=>on(true)); c.addEventListener("blur",()=>on(false));
+  });
+}
+function numWord(n){return ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty"][n]||String(n)}
 
 /* ===== project page ===== */
 const KIND={formTrigger:"Form",chatTrigger:"Chat",webhook:"Webhook",telegramTrigger:"Telegram",whatsAppTrigger:"WhatsApp",gmailTrigger:"Gmail",facebookLeadAdsTrigger:"Facebook Leads",scheduleTrigger:"Schedule",errorTrigger:"On error",manualTrigger:"Manual",n8nTrigger:"On n8n start",executeWorkflowTrigger:"Called by workflow"};
