@@ -244,6 +244,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
 .ocard.finale h3{font-size:clamp(2rem,3.6vw,2.9rem)} .ocard.finale p{font-size:1.04rem;max-width:56ch}
 .ribbon{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:linear-gradient(100deg,var(--sun),var(--rose));color:#fff;font:600 .72rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
 .ribbon.mint{background:linear-gradient(100deg,var(--mint),var(--lilac))}
+.ocard.w3{grid-column:span 3}.ocard.w6{grid-column:1 / -1}
 .obento.flat .ocard{grid-column:span 2!important;display:flex;min-height:300px;padding:26px}
 .obento.flat .ocard .num{font-size:5.2rem;left:auto;right:20px;top:10px;bottom:auto;opacity:1}
 .obento.flat .ocard h3{font-size:1.55rem} .obento.flat .ribbon{display:none}
@@ -345,6 +346,7 @@ const P=[
   steps:[["Plan in a sheet","Topics, briefs and brand rules live in the content queue."],["AI drafts","Every 30 minutes due topics are drafted and checked against the rules."],["Approve on Telegram","Buttons or commands to approve or send back for a redraft."],["Publish on time","Every 10 minutes approved posts go out to the Facebook Page or LinkedIn."],["20:00 stats","Facebook stats are saved and a daily summary is posted."]]},
 ];
 const EXTERNAL=[
+ {key:"aqd",name:"Aqd",sub:"Contract Review",cat:"Legal",color:"#8C2F39",em:"AQ",url:"https://omnyaatef22.github.io/OMNA-Aqd/",tag:"Upload a contract in Arabic or English: AI checks every clause against the company playbook, scores the risk, writes redlines and tracks every deadline. Live demo."},
  {key:"omna-people",name:"OMNA",sub:"People Portal",cat:"HR",color:"#2350D8",em:"OM",url:"https://omnyaatef22.github.io/Full-HR-Automated-system/",tag:"Ask HR, get coached, apply, and watch the recruiter agent screen applications."},
  {key:"dawaa",name:"Dawaa",sub:"Pharmacy",cat:"Healthcare",color:"#0B7A6E",em:"DW",url:"https://omnyaatef22.github.io/Dawaa-Pharmacy-Assistant/",tag:"WhatsApp medicine requests and prescriptions, pharmacist approvals on Telegram."},
  {key:"fenjan",name:"Fenjan Café",sub:"Order by DM",cat:"Food & delivery",color:"#0E7C7B",em:"FJ",url:"https://omnyaatef22.github.io/OMNA-Fenjan-Cafe/",tag:"Coffee orders by Messenger and Instagram DM in Arabic, English or Franco; kitchen updates the customer from Telegram."},
@@ -357,7 +359,7 @@ let DATA=null; const dataReady=(MODE==="hub"?Promise.resolve(null):fetch(MODE+".
 
 /* ===== hub: "OMNA Orbit" ===== */
 /* Display order of the hub: by technical weight, Nile Smile AI Hub first. */
-const HUB_ORDER=["nile-smile-hub","omna-people","mozakra","fenjan","bayt-leads","dawaa","khabar","seat","post-pilot","talabat-mini","matloob","hader","hr-radar","fatora-flow","nile-smile-lite"];
+const HUB_ORDER=["nile-smile-hub","omna-people","aqd","mozakra","fenjan","bayt-leads","dawaa","khabar","seat","post-pilot","talabat-mini","matloob","hader","hr-radar","fatora-flow","nile-smile-lite"];
 let filter="All";
 function hubItems(){
   const all=P.map(p=>({...p,key:p.slug,href:repoUrl(p.slug)})).concat(EXTERNAL.map(e=>({...e,href:e.url,ext:true})));
@@ -386,8 +388,9 @@ function hub(){
   const catColor=c=>items.find(i=>i.cat===c)?.color;
   const shown=items.filter(i=>filter==="All"||i.cat===filter);
   const full=filter==="All";
-  const card=(i,n)=>{const idx=items.indexOf(i)+1, last=full&&n===0, first=full&&n===1;
-    return `<a class="ocard${first?" feat":""}${last?" finale":""}" href="${esc(i.href)}" data-k="${esc(i.key)}" style="--tc:${i.color};--i:${n}">
+  const rest=Math.max(0,shown.length-3), rem=rest%3;
+  const card=(i,n)=>{const idx=items.indexOf(i)+1, last=full&&n===0, first=full&&n===1, fill=full&&n>=shown.length-rem&&n>2?(rem===1?" w6":" w3"):"";
+    return `<a class="ocard${first?" feat":""}${last?" finale":""}${fill}" href="${esc(i.href)}" data-k="${esc(i.key)}" style="--tc:${i.color};--i:${n}">
       <span class="num" aria-hidden="true">${String(idx).padStart(2,"0")}</span>
       <div class="mark" aria-hidden="true"><span class="rg">${esc(i.em)}</span><span class="sn"></span></div>
       <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
