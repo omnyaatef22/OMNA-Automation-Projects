@@ -267,7 +267,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
   .ohero .wrap{grid-template-columns:1fr;min-height:0;padding-top:40px}
   .oorbit{justify-self:center;max-width:420px;order:-1;margin-bottom:-20px} .oorbit .label{display:none}
   .obento{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ocard,.ocard.feat{grid-column:span 1} .ocard.feat:first-child{grid-column:1 / -1}
+  .ocard,.ocard.feat{grid-column:span 1}
   .ocard.finale{grid-template-columns:1fr;gap:16px} .ocard.finale .go{flex-direction:row;justify-content:flex-start}
   .obento.flat .ocard{grid-column:span 1!important}
   .oend .box{grid-template-columns:1fr} .oend .chips{justify-content:flex-start}
@@ -356,8 +356,8 @@ const EXTERNAL=[
 let DATA=null; const dataReady=(MODE==="hub"?Promise.resolve(null):fetch(MODE+".json")).then(r=>r.ok?r.json():null).then(j=>DATA=j).catch(()=>null);
 
 /* ===== hub: "OMNA Orbit" ===== */
-/* Display order of the hub: OMNA People, Dawaa, Fenjan, Mozakra, Khabar, Nile Smile Dental first, then the rest. */
-const HUB_ORDER=["omna-people","dawaa","fenjan","mozakra","khabar","nile-smile-hub","nile-smile-lite","hr-radar","seat","hader","matloob","post-pilot","fatora-flow","bayt-leads","talabat-mini"];
+/* Display order of the hub: by technical weight, Nile Smile AI Hub first. */
+const HUB_ORDER=["nile-smile-hub","omna-people","mozakra","fenjan","nile-smile-lite","bayt-leads","dawaa","khabar","seat","post-pilot","talabat-mini","matloob","hader","hr-radar","fatora-flow"];
 let filter="All";
 function hubItems(){
   const all=P.map(p=>({...p,key:p.slug,href:repoUrl(p.slug)})).concat(EXTERNAL.map(e=>({...e,href:e.url,ext:true})));
@@ -386,12 +386,12 @@ function hub(){
   const catColor=c=>items.find(i=>i.cat===c)?.color;
   const shown=items.filter(i=>filter==="All"||i.cat===filter);
   const full=filter==="All";
-  const card=(i,n)=>{const idx=items.indexOf(i)+1, first=full&&n===0, last=full&&i.key==="nile-smile-hub";
+  const card=(i,n)=>{const idx=items.indexOf(i)+1, last=full&&n===0, first=full&&n===1;
     return `<a class="ocard${first?" feat":""}${last?" finale":""}" href="${esc(i.href)}" data-k="${esc(i.key)}" style="--tc:${i.color};--i:${n}">
       <span class="num" aria-hidden="true">${String(idx).padStart(2,"0")}</span>
       <div class="mark" aria-hidden="true"><span class="rg">${esc(i.em)}</span><span class="sn"></span></div>
       <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
-        ${first?`<span class="ribbon">✦ Start here</span>`:""}${last?`<span class="ribbon mint">✦ The flagship</span>`:""}
+        ${first?`<span class="ribbon">✦ Most AI depth</span>`:""}${last?`<span class="ribbon mint">✦ The flagship</span>`:""}
         <span class="cat"><i></i>${esc(i.cat)}</span>
         <h3>${esc(i.name)}<small>${esc(i.sub)}</small></h3>
         <p>${esc(i.tag)}</p>
@@ -408,7 +408,7 @@ function hub(){
     <div class="oorbit">${orbitSvg(items)}<div class="label" id="olabel">Hover a project to find its planet</div></div></div></section>
   <div class="marq" aria-hidden="true"><div>${Array(2).fill(`<span>n8n</span><span>Groq</span><span>Gemini</span><span>WhatsApp</span><span>Telegram</span><span>Messenger</span><span>Instagram</span><span>Google Workspace</span><span>Facebook</span><span>LinkedIn</span>`).join("")}</div></div>
   <section class="osec" id="projects"><div class="wrap">
-    <div class="head"><h2>${numWord(items.length)} projects, <span class="grad">one orbit.</span></h2><p>Starting with the OMNA People portal, with the Nile Smile Dental flagship at the heart of the orbit. Every project has its own page with a live demo and its real n8n workflows.</p></div>
+    <div class="head"><h2>${numWord(items.length)} projects, <span class="grad">one orbit.</span></h2><p>Ordered by technical weight, led by the Nile Smile Dental flagship and the OMNA People portal. Every project has its own page with a live demo and its real n8n workflows.</p></div>
     <div class="ofilters" role="group" aria-label="Filter by industry">${cats.map(c=>`<button type="button" aria-pressed="${c===filter}" data-c="${esc(c)}" style="--c:${c==="All"?"var(--sun)":catColor(c)}"><i></i>${esc(c)}</button>`).join("")}</div>
     <div class="obento${full?"":" flat"}">${shown.map(card).join("")}</div>
   </div></section>
