@@ -346,6 +346,7 @@ const P=[
   steps:[["Plan in a sheet","Topics, briefs and brand rules live in the content queue."],["AI drafts","Every 30 minutes due topics are drafted and checked against the rules."],["Approve on Telegram","Buttons or commands to approve or send back for a redraft."],["Publish on time","Every 10 minutes approved posts go out to the Facebook Page or LinkedIn."],["20:00 stats","Facebook stats are saved and a daily summary is posted."]]},
 ];
 const EXTERNAL=[
+ {key:"masna",name:"Masna'",sub:"Predictive Maintenance",cat:"Industry",color:"#0E7C86",em:"MS",url:"https://omnyaatef22.github.io/OMNA-Masna/",tag:"Vibration, temperature and current scored against ISO 10816 and trended to days-to-failure; AI reads the vibration signature and writes the work order for a technician phone app. Break the demo pump live."},
  {key:"mazraa",name:"Mazraa",sub:"Smart Farm & Irrigation",cat:"Agriculture",color:"#2F5D3A",em:"MR",url:"https://omnyaatef22.github.io/OMNA-Mazraa/",tag:"Soil probes and live weather drive a daily FAO-56 irrigation plan per field; the manager approves the valve with one tap. AI leaf doctor and agronomist. Live farm map."},
  {key:"shahna",name:"Shahna",sub:"Last-mile Delivery",cat:"Logistics",color:"#C98A0B",em:"SH",url:"https://omnyaatef22.github.io/OMNA-Shahna/",tag:"AI cleans messy Egyptian addresses, assigns zones, plans morning routes, gives drivers a phone app with photo proof, and reconciles cash every evening. Live map."},
  {key:"aqd",name:"Aqd",sub:"Contract Review",cat:"Legal",color:"#8C2F39",em:"AQ",url:"https://omnyaatef22.github.io/OMNA-Aqd/",tag:"Upload a contract in Arabic or English: AI checks every clause against the company playbook, scores the risk, writes redlines and tracks every deadline. Live demo."},
@@ -361,7 +362,7 @@ let DATA=null; const dataReady=(MODE==="hub"?Promise.resolve(null):fetch(MODE+".
 
 /* ===== hub: "OMNA Orbit" ===== */
 /* Display order of the hub: by technical weight, Nile Smile AI Hub first. */
-const HUB_ORDER=["nile-smile-hub","omna-people","aqd","shahna","mazraa","mozakra","fenjan","bayt-leads","dawaa","khabar","seat","post-pilot","talabat-mini","matloob","hader","hr-radar","fatora-flow","nile-smile-lite"];
+const HUB_ORDER=["nile-smile-hub","omna-people","aqd","shahna","mazraa","masna","mozakra","fenjan","bayt-leads","dawaa","khabar","seat","post-pilot","talabat-mini","matloob","hader","hr-radar","fatora-flow","nile-smile-lite"];
 let filter="All";
 function hubItems(){
   const all=P.map(p=>({...p,key:p.slug,href:repoUrl(p.slug)})).concat(EXTERNAL.map(e=>({...e,href:e.url,ext:true})));
