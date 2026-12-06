@@ -8,6 +8,7 @@ The hub for OMNA's n8n automation projects. Each project has its own repo and pa
 - [Shahna · Last-mile Delivery](https://omnyaatef22.github.io/OMNA-Shahna/)
 - [Mazraa · Smart Farm & Irrigation](https://omnyaatef22.github.io/OMNA-Mazraa/)
 - [Masna' · Predictive Maintenance](https://omnyaatef22.github.io/OMNA-Masna/)
+- [Mutalba · Motor Insurance Claims](https://omnyaatef22.github.io/OMNA-Mutalba/)
 - [Mozakra · AI Study Coach](https://omnyaatef22.github.io/OMNA-Mozakra/)
 - [Fenjan Café · Order by DM](https://omnyaatef22.github.io/OMNA-Fenjan-Cafe/)
 - [Bayt Leads · Real Estate](https://omnyaatef22.github.io/OMNA-Bayt-Leads/)
