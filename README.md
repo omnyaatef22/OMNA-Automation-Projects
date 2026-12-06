@@ -5,6 +5,7 @@ The hub for OMNA's n8n automation projects. Each project has its own repo and pa
 - [Nile Smile Dental · AI Support Hub](https://omnyaatef22.github.io/OMNA-Nile-Smile-AI-Hub/)
 - [OMNA People Portal](https://omnyaatef22.github.io/Full-HR-Automated-system/)
 - [Aqd · Contract Review](https://omnyaatef22.github.io/OMNA-Aqd/)
+- [Shahna · Last-mile Delivery](https://omnyaatef22.github.io/OMNA-Shahna/)
 - [Mozakra · AI Study Coach](https://omnyaatef22.github.io/OMNA-Mozakra/)
 - [Fenjan Café · Order by DM](https://omnyaatef22.github.io/OMNA-Fenjan-Cafe/)
 - [Bayt Leads · Real Estate](https://omnyaatef22.github.io/OMNA-Bayt-Leads/)
