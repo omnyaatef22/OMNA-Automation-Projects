@@ -4,6 +4,7 @@ The hub for OMNA's n8n automation projects. Each project has its own repo and pa
 
 - [Nile Smile Dental · AI Support Hub](https://omnyaatef22.github.io/OMNA-Nile-Smile-AI-Hub/)
 - [OMNA People Portal](https://omnyaatef22.github.io/Full-HR-Automated-system/)
+- [Basira · AI Business Analyst](https://omnyaatef22.github.io/OMNA-Basira/)
 - [Aqd · Contract Review](https://omnyaatef22.github.io/OMNA-Aqd/)
 - [Shahna · Last-mile Delivery](https://omnyaatef22.github.io/OMNA-Shahna/)
 - [Mazraa · Smart Farm & Irrigation](https://omnyaatef22.github.io/OMNA-Mazraa/)
